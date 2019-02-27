@@ -2,7 +2,6 @@ import * as React from "react";
 import { observer, inject } from "mobx-react";
 import { IRootStore } from "src/store/interfeces";
 import {InputField, Button} from "src/ui/components";
-import { LANGUAGES_PACK } from "src/interfaces/store";
 import languages from "src/language";
 require("./styles.scss");
 
