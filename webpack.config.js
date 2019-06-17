@@ -1,7 +1,7 @@
 const path = require('path');
 const webpack = require('webpack');
 var ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
-const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin');
+// const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin');
 // const LoaderOptionsPlugin = require("webpack/lib/LoaderOptionsPlugin");
 
 function getEntrySources(sources) {
@@ -12,8 +12,6 @@ function getEntrySources(sources) {
 
   return sources;
 }
-
-
 
 module.exports = {
   entry: getEntrySources(['./src/index.ts']),
@@ -27,7 +25,7 @@ module.exports = {
     extensions: ['.js', '.json', '.ts', '.tsx'],
     alias:{
       src: path.resolve('./src'),
-      assets:  path.resolve('./dist/assets')
+      assets:  path.resolve('./assets')
     }
   },
   module: {
@@ -95,10 +93,11 @@ module.exports = {
   ]
   },
   plugins: [
-    // new TsconfigPathsPlugin({ configFile: "./tsconfig.json"}),
     new webpack.HotModuleReplacementPlugin(),
-    new ForkTsCheckerWebpackPlugin()
-    
+    new webpack.DefinePlugin({
+      'PRODUCTION': false,
+    }),
+    new ForkTsCheckerWebpackPlugin(),
   ],
   devServer: {
     port: 8080,
